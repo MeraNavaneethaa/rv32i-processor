@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Merge per-run instruction-coverage bitmaps written by rv32i_checker (+COVLOG=file).
+
+usage: python3 tools/cov_merge.py build/cov.log
+"""
+import sys
+
+NAMES = ("LUI AUIPC JAL JALR BEQ BNE BLT BGE BLTU BGEU LB LH LW LBU LHU SB SH SW "
+         "ADDI SLTI SLTIU XORI ORI ANDI SLLI SRLI SRAI ADD SUB SLL SLT SLTU XOR SRL "
+         "SRA OR AND FENCE ECALL EBREAK").split()
+
+def main(path):
+    merged = 0
+    runs = 0
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                merged |= int(line, 16)
+                runs += 1
+    hit = [n for i, n in enumerate(NAMES) if merged >> i & 1]
+    miss = [n for i, n in enumerate(NAMES) if not merged >> i & 1]
+    print(f"runs merged         : {runs}")
+    print(f"instruction coverage: {len(hit)} / {len(NAMES)} ({100 * len(hit) // len(NAMES)}%)")
+    if miss:
+        print("not covered         :", " ".join(miss))
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "build/cov.log")
