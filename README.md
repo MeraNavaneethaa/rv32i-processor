@@ -45,6 +45,10 @@ gtkwave build/fib.vcd
             +--------------------------------------------------------------------+
 ```
 
+<img width="1890" height="1115" alt="datapath" src="https://github.com/user-attachments/assets/56ac6cd1-4118-43e8-8cf1-1463b3968531" />
+
+
+
 ### Control FSM
 
 ```
@@ -144,3 +148,4 @@ Drop `programs/myprog.s` in place and run `make run PROG=myprog`. Make it end wi
 * CSRs + machine-mode trap handler instead of halting
 * M extension (multiplier/divider FSM)
 * Synthesize for an FPGA and use the testbench program as a boot ROM
+
